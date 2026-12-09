@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تطبيق شامل التجريبي</title>
+<meta name="claude:search" content="نسخة تجريبية تفاعلية من تطبيق جوال عربي لطلب خدمات الصيانة والعمالة والمعدات والخدمات الهندسية والطلابية. يختار المستخدم المدينة والخدمة ويرى السعر ويحجز موعدًا ويتابع حالة الطلب ويشترك في عقود صيانة، ويمكنه التبديل إلى وضع مقدم الخدمة لقبول الطلبات. تصميم بإطار هاتف بألوان خضراء مزرقة وعنبرية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: shipped consumer app, calm and trustworthy
+   IDEA: a real phone app the owner can click through end to end
+   PICTURE: the phone itself, centred, working
+   COLOUR and TYPE: teal primary, amber accent, warm off-white; IBM Plex Sans Arabic
+   LAYOUT: phone frame centred on a teal field; full screen on phones */
+:root{color-scheme:light dark;--page:light-dark(#0E5E57,#0A2724);--bg:#F7F5F0;--card:#FFFFFF;--ink:#10201E;--mut:#4A5B58;--line:#E6E1D6;--pri:#0E5E57;--pri2:#0A443F;--tint:#DCEBE8;--acc:#E8962E;--acct:#FBEBD3;--accd:#7A4A0C}
+:root[data-theme=light]{color-scheme:light;--page:#0E5E57}:root[data-theme=dark]{color-scheme:dark;--page:#0A2724}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);font:15px/1.55 'IBM Plex Sans Arabic',system-ui,sans-serif;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 12px;gap:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.phone{width:390px;max-width:100%;height:844px;background:var(--bg);border-radius:40px;box-shadow:0 30px 80px rgba(0,0,0,.35),0 0 0 10px #10201E;position:relative;overflow:hidden;display:flex;flex-direction:column}
+@media(max-width:480px){body{padding:0}.phone{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}.caption{display:none}}
+.scr{flex:1;overflow-y:auto;padding:20px 18px 24px;display:flex;flex-direction:column;gap:14px}
+.nav{height:72px;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;flex:none}
+.nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--mut);min-width:64px;min-height:48px;justify-content:center}
+.nav button.on{color:var(--pri);font-weight:700}
+.row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.h1{font-size:20px;font-weight:700;margin:0}.h2{font-size:16px;font-weight:700;margin:0}.mut{color:var(--mut);font-size:13px}
+.btn{border:0;border-radius:14px;background:var(--pri);color:#fff;font-weight:700;min-height:50px;padding:0 18px;font-size:16px}
+.btn:hover{background:var(--pri2)}.btn.sec{background:var(--card);color:var(--ink);border:1px solid #CFC8B8}.btn.acc{background:var(--acc);color:var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.ib{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;flex:none}
+.chip{border:1px solid #CFC8B8;background:var(--card);border-radius:12px;min-height:40px;padding:0 12px;font-size:14px}
+.chip.on{border:2px solid var(--pri);background:var(--tint);color:var(--pri2);font-weight:700}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--acct);color:var(--accd);white-space:nowrap}
+.pill.ok{background:var(--tint);color:var(--pri2)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px}
+.cat{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;padding:0}
+.cat span{width:56px;height:56px;border-radius:16px;background:var(--tint);display:flex;align-items:center;justify-content:center}
+.svc{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #EDE9E0}.svc:last-child{border-bottom:0}
+.price{font-weight:700;white-space:nowrap}
+.step{display:flex;align-items:center;gap:10px;border:1px solid #CFC8B8;border-radius:12px;padding:2px}
+.step button{width:34px;height:34px;border:0;border-radius:10px;background:var(--tint);font-size:18px;font-weight:700;color:var(--pri2)}
+.add{border:1px solid var(--pri);color:var(--pri);background:var(--card);border-radius:10px;min-height:38px;padding:0 14px;font-weight:700}
+.inp{width:100%;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px;font-size:16px}
+.bar{display:flex;gap:4px}.bar i{flex:1;height:5px;border-radius:3px;background:var(--line)}.bar i.on{background:var(--pri)}
+.cartbar{position:absolute;inset-inline:14px;bottom:84px;background:var(--ink);color:#fff;border-radius:16px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;min-height:56px;font-weight:700}
+.tl{display:flex;flex-direction:column;gap:0}.tl div{display:flex;gap:12px;align-items:flex-start;padding-bottom:14px;position:relative}
+.tl b{width:22px;height:22px;border-radius:50%;border:2px solid #CFC8B8;background:var(--card);flex:none;margin-top:1px}
+.tl .d b{background:var(--pri);border-color:var(--pri)}.tl .c b{border-color:var(--acc);background:var(--acct)}
+.toast{position:absolute;top:16px;inset-inline:16px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;opacity:0;transform:translateY(-10px);transition:.25s;pointer-events:none;z-index:5}
+.toast.show{opacity:1;transform:none}
+.sw{width:52px;height:30px;border-radius:999px;border:0;background:#CFC8B8;position:relative;flex:none}.sw::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw[aria-checked=true]{background:var(--pri)}.sw[aria-checked=true]::after{right:25px}
+.stars button{border:0;background:none;font-size:30px;color:#CFC8B8;padding:2px;min-width:44px;min-height:44px}.stars button.on{color:var(--acc)}
+.caption{color:#DCEBE8;font-size:13px;text-align:center;max-width:390px}
+</style>
+<div class="phone" id="phone"><div class="toast" id="toast" role="status" aria-live="polite"></div><div id="app" style="flex:1;display:flex;flex-direction:column;min-height:0"></div></div>
+<p class="caption">نسخة تجريبية: الأسعار استرشادية مبنية على متوسط أسعار السوق في المدينة المنورة وجدة، وأسماء الفنيين والطلبات أمثلة للتجربة.</p>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P='M0 0';
+const IC={
+maint:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+labor:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.4 0 4 1.6 4.5 4.5"/>',
+eng:'<path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/>',
+design:'<path d="M3 21l3.5-1 12-12-2.5-2.5-12 12z"/><path d="M13 21h8"/>',
+build:'<rect x="3" y="10" width="18" height="11" rx="1"/><path d="M7 10V6h10v4M3 15h18"/>',
+equip:'<path d="M2 17V9h9l3 4h6v4"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+study:'<path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c2 2 10 2 12 0v-5"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+list:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+back:'<path d="M9 6l6 6-6 6"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+pin:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+check:'<path d="M5 12l5 5L20 7"/>',wallet:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/>',
+down:'<path d="M6 9l6 6 6-6"/>',swap:'<path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>'
+};
+const ic=(n,s=24,c='currentColor')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+
+const CITIES={madinah:{name:'المدينة المنورة',f:0.95},jeddah:{name:'جدة',f:1}};
+const CATS=[
+{id:'maint',name:'الصيانة',full:'الصيانة العامة'},{id:'labor',name:'العمالة',full:'خدمات العمالة'},
+{id:'eng',name:'هندسية',full:'الخدمات الهندسية'},{id:'design',name:'التصاميم',full:'التصاميم'},
+{id:'build',name:'المقاولات',full:'المقاولات'},{id:'equip',name:'المعدات',full:'تأجير المعدات'},
+{id:'study',name:'الطلابية',full:'الخدمات الطلابية'},{id:'contracts',name:'العقود',full:'عقود الصيانة الدورية'}];
+// price = Jeddah reference in SAR before VAT; q = quote-based (starting from)
+const S=[
+['ac1','maint','تكييف','تنظيف وغسيل مكيف سبليت',100,'وحدة'],['ac2','maint','تكييف','غسيل مكيف شباك',70,'وحدة'],
+['ac3','maint','تكييف','تعبئة فريون مكيف سبليت',200,'وحدة'],['ac4','maint','تكييف','فك وتركيب مكيف سبليت',250,'وحدة'],
+['ac5','maint','تكييف','كشف عطل تكييف (يُخصم عند الإصلاح)',80,'زيارة'],
+['pl1','maint','سباكة','إصلاح تسريب مغسلة أو خلاط',100,'نقطة'],['pl2','maint','سباكة','تركيب خلاط أو دش',80,'قطعة'],
+['pl3','maint','سباكة','تسليك مجاري',150,'نقطة'],['pl4','maint','سباكة','كشف تسربات المياه',200,'زيارة'],
+['wh1','maint','سخانات','تركيب أو تغيير سخان',150,'سخان'],['wh2','maint','سخانات','صيانة سخان (ثرموستات أو مقاومة)',120,'سخان'],
+['el1','maint','كهرباء','تغيير مفتاح أو فيش',40,'قطعة'],['el2','maint','كهرباء','تركيب نجفة أو إنارة',80,'قطعة'],
+['el3','maint','كهرباء','إصلاح التماس أو قاطع',120,'زيارة'],['el4','maint','كهرباء','تركيب مروحة شفط',80,'قطعة'],
+['ap1','maint','أجهزة منزلية','كشف وصيانة غسالة أو ثلاجة',100,'جهاز'],['pa1','maint','دهانات','دهان غرفة (جدران فقط)',600,'غرفة'],
+['lb1','labor','عمالة','عامل نظافة',35,'ساعة'],['lb2','labor','عمالة','عامل تحميل ونقل (4 ساعات)',180,'عامل'],
+['lb3','labor','عمالة','عامل مساعد ليوم كامل',200,'يوم'],
+['en1','eng','هندسية','تقرير فني لحالة مبنى',1500,'تقرير',1],['en2','eng','هندسية','إشراف هندسي على تنفيذ فيلا',3000,'شهر',1],
+['en3','eng','هندسية','حصر كميات BOQ',1200,'مشروع',1],['en4','eng','هندسية','نمذجة BIM بالريفيت',2500,'مشروع',1],
+['ds1','design','تصاميم','تصميم داخلي مع إظهار ثلاثي الأبعاد',1500,'غرفة',1],['ds2','design','تصاميم','مخطط معماري لفيلا',6000,'مشروع',1],
+['bd1','build','مقاولات','ترميم وتشطيب',0,'معاينة',1],['bd2','build','مقاولات','عزل أسطح مائي وحراري',45,'م²',1],
+['eq1','equip','معدات','سقالة',50,'يوم'],['eq2','equip','معدات','مولد كهرباء 5 كيلوواط',250,'يوم'],
+['eq3','equip','معدات','خلاطة خرسانة',150,'يوم'],['eq4','equip','معدات','سلم ألمنيوم 6 م',40,'يوم'],
+['st1','study','طلابية','درس خصوصي (حضوري أو عن بعد)',120,'ساعة'],['st2','study','طلابية','تلخيص كتيب أو مذكرة',150,'مادة'],
+['st3','study','طلابية','إرشاد في إعداد بحث (منهجية وتنسيق وتدقيق)',300,'بحث'],['st4','study','طلابية','دورة Revit للمبتدئين',900,'دورة']
+].map(a=>({id:a[0],cat:a[1],grp:a[2],name:a[3],base:a[4],unit:a[5],q:!!a[6]}));
+const PLANS=[{id:'p1',name:'الأساسية',for:'للشقق والفلل الصغيرة',price:1200,items:['4 زيارات وقائية سنويًا','تنظيف حتى 4 مكيفات مرتين','خصم 15% على الإصلاحات']},
+{id:'p2',name:'الشاملة',for:'للفلل والعمائر السكنية',price:3000,items:['زيارة شهرية','تكييف وسباكة وكهرباء','استجابة خلال 24 ساعة','خصم 25% على الإصلاحات'],top:1},
+{id:'p3',name:'الأعمال',for:'للمكاتب والمحلات والمجمعات',price:0,items:['فريق مخصص','تقارير شهرية','استجابة طارئة']}];
+const ST=['بانتظار قبول فني','الفني في الطريق','جاري التنفيذ','بانتظار تأكيدك','مكتمل'];
+const TECHS=['أبو أحمد','م. خالد','أبو يوسف','سامر'];
+
+let st={city:'madinah',tab:'home',view:'home',cat:null,svc:null,cart:{},orders:[],order:null,q:'',provider:false,avail:true,day:0,slot:null,pay:'mada',addr:'',note:'',subs:[]};
+try{const s=JSON.parse(localStorage.getItem('shamel-demo')||'null');if(s){st.city=s.city||st.city;st.orders=s.orders||[];st.subs=s.subs||[]}}catch(e){}
+const save=()=>{try{localStorage.setItem('shamel-demo',JSON.stringify({city:st.city,orders:st.orders,subs:st.subs}))}catch(e){}};
+
+const pr=s=>Math.round(s.base*CITIES[st.city].f/5)*5;
+const sar=n=>n.toLocaleString('ar-SA')+' ر.س';
+const fmt=s=>s.base===0?'بعد المعاينة':(s.q?'يبدأ من ':'')+sar(pr(s));
+const cartItems=()=>Object.entries(st.cart).filter(([,n])=>n>0).map(([id,n])=>({s:S.find(x=>x.id===id),n}));
+const sub=()=>cartItems().reduce((a,{s,n})=>a+pr(s)*n,0);
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)};
+
+function hdr(title,subt,back='home'){return `<div class="row"><button class="ib" data-go="${back}" aria-label="رجوع">${ic('back',20)}</button><div><p class="h1" style="font-size:18px">${title}</p>${subt?`<span class="mut">${subt}</span>`:''}</div></div>`}
+function svcRow(s){const n=st.cart[s.id]||0;
+ const ctl=s.q?`<button class="add" data-quote="${s.id}">اطلب عرض</button>`:(n?`<div class="step"><button data-inc="${s.id}" aria-label="زيادة">+</button><b>${n}</b><button data-dec="${s.id}" aria-label="إنقاص">−</button></div>`:`<button class="add" data-inc="${s.id}">إضافة</button>`);
+ return `<div class="svc"><div style="flex:1"><div style="font-weight:600">${s.name}</div><div class="mut"><span class="price" style="color:var(--pri)">${fmt(s)}</span> / ${s.unit}</div></div>${ctl}</div>`}
+
+function vHome(){
+ const act=st.orders.find(o=>o.status<4);
+ const pop=['ac1','ac3','pl1','wh1','el3','lb1'].map(id=>S.find(s=>s.id===id));
+ const res=st.q?S.filter(s=>(s.name+s.grp).includes(st.q)):null;
+ return `<div class="row sp"><div><span class="mut">أهلًا بك في شامل</span><br><button data-act="city" style="border:0;background:none;padding:0;font-size:17px;font-weight:700;display:flex;align-items:center;gap:4px;min-height:32px">${CITIES[st.city].name} ${ic('down',16)}</button></div>
+ <div class="row" style="gap:6px"><span style="width:40px;height:40px;border-radius:12px;background:var(--pri);display:flex;align-items:center;justify-content:center">${ic('check',22,'#fff')}</span><b style="font-size:22px">شامل</b></div></div>
+ <label class="row card" style="padding:0 12px;height:50px">${ic('search',20,'#4A5B58')}<input id="q" value="${esc(st.q)}" placeholder="ابحث عن خدمة.. مثال: سباك" aria-label="ابحث عن خدمة" style="flex:1;border:0;outline:0;background:none;font-size:16px"></label>
+ ${res?`<div class="card">${res.length?res.map(svcRow).join(''):'<p class="mut" style="margin:0">لا توجد خدمة بهذا الاسم. جرّب كلمة أخرى مثل: مكيف، سباكة، كهرباء.</p>'}</div>`:`
+ ${act?`<button data-order="${act.id}" class="card" style="text-align:start;display:flex;flex-direction:column;gap:10px;border-color:var(--acc)"><div class="row sp" style="width:100%"><b>${act.title}</b><span class="pill">${ST[act.status]}</span></div><div class="bar" style="width:100%">${[0,1,2,3].map(i=>`<i class="${i<=act.status?'on':''}"></i>`).join('')}</div><span class="mut">رقم الطلب ${act.id} · اضغط للمتابعة</span></button>`:''}
+ <div style="background:var(--pri);border-radius:20px;padding:18px;color:#fff;display:flex;flex-direction:column;gap:6px"><b style="font-size:17px">عقد صيانة دورية لبيتك</b><span style="font-size:13px;opacity:.9">تبدأ الباقات من ${sar(1200)} سنويًا</span><button class="btn acc" data-tab="contracts" style="align-self:flex-start;min-height:40px;font-size:14px;margin-top:4px">اعرف الباقات</button></div>
+ <p class="h2">الأقسام</p>
+ <div class="grid4">${CATS.map(c=>`<button class="cat" data-cat="${c.id}"><span style="${c.id==='contracts'?'background:var(--acct)':''}">${ic(c.id==='contracts'?'cal':c.id,26,c.id==='contracts'?'#7A4A0C':'#0E5E57')}</span>${c.name}</button>`).join('')}</div>
+ <p class="h2">الأكثر طلبًا في ${CITIES[st.city].name}</p><div class="card" style="padding:2px 14px">${pop.map(svcRow).join('')}</div>`}`}
+
+function vCat(){const c=CATS.find(x=>x.id===st.cat);const list=S.filter(s=>s.cat===st.cat);const grps=[...new Set(list.map(s=>s.grp))];
+ return hdr(c.full,'الأسعار شاملة الأجرة، والقطع تُحسب عند الحاجة')+grps.map(g=>`<p class="h2">${g}</p><div class="card" style="padding:2px 14px">${list.filter(s=>s.grp===g).map(svcRow).join('')}</div>`).join('')+(list.some(s=>s.q)?'<p class="mut">الخدمات الهندسية والتصاميم والمقاولات بعرض سعر بعد مراجعة طلبك، والسعر المعروض بداية تقديرية.</p>':'')}
+
+function vQuote(){const s=S.find(x=>x.id===st.svc);
+ return hdr('طلب عرض سعر',s.name,'cat')+`<div class="card"><span class="mut">السعر التقديري</span><p class="h1" style="color:var(--pri)">${fmt(s)}</p><span class="mut">يرسل لك مقدمو الخدمة المعتمدون عروضهم خلال 24 ساعة لتختار الأنسب.</span></div>
+ <label style="display:flex;flex-direction:column;gap:6px"><b>تفاصيل المشروع</b><textarea id="note" class="inp" rows="4" placeholder="مثال: فيلا دورين مساحة 400 م² في حي ...">${esc(st.note)}</textarea></label>
+ <label style="display:flex;flex-direction:column;gap:6px"><b>العنوان</b><input id="addr" class="inp" value="${esc(st.addr)}" placeholder="الحي والشارع في ${CITIES[st.city].name}"></label>
+ <button class="btn" data-act="sendquote">إرسال طلب عرض السعر</button>`}
+
+function vCart(){const it=cartItems();if(!it.length)return hdr('سلة الطلب','')+'<p class="mut">السلة فارغة. أضف خدمة من الأقسام.</p>';
+ const s0=sub(),vat=Math.round(s0*0.15),days=['اليوم','غدًا','بعد غد'],slots=['الآن (خلال ساعتين)','9 ص - 12 م','12 م - 3 م','4 م - 7 م','7 م - 10 م'];
+ const ok=st.slot!==null&&st.addr.trim();
+ return hdr('تأكيد الطلب',CITIES[st.city].name,'home')+`<div class="card" style="padding:2px 14px">${it.map(({s})=>svcRow(s)).join('')}</div>
+ <b>موعد الزيارة</b><div class="row" style="flex-wrap:wrap;gap:8px">${days.map((d,i)=>`<button class="chip ${st.day===i?'on':''}" data-day="${i}">${d}</button>`).join('')}</div>
+ <div class="row" style="flex-wrap:wrap;gap:8px">${slots.filter((x,i)=>st.day===0||i>0).map(x=>`<button class="chip ${st.slot===x?'on':''}" data-slot="${x}">${x}</button>`).join('')}</div>
+ <label style="display:flex;flex-direction:column;gap:6px"><b>العنوان</b><div class="row card" style="padding:0 12px">${ic('pin',20,'#0E5E57')}<input id="addr" value="${esc(st.addr)}" placeholder="الحي والشارع ورقم المنزل" style="flex:1;border:0;outline:0;background:none;font-size:16px;min-height:48px"></div></label>
+ <label style="display:flex;flex-direction:column;gap:6px"><b>وصف المشكلة (اختياري)</b><textarea id="note" class="inp" rows="2" placeholder="مثال: المكيف يعمل لكن الهواء غير بارد">${esc(st.note)}</textarea></label>
+ <b>طريقة الدفع</b><div class="row" style="flex-wrap:wrap;gap:8px">${[['mada','مدى'],['card','بطاقة ائتمانية'],['apple','Apple Pay'],['cash','نقدًا للفني']].map(([k,v])=>`<button class="chip ${st.pay===k?'on':''}" data-pay="${k}">${v}</button>`).join('')}</div>
+ <div class="card" style="display:flex;flex-direction:column;gap:6px"><div class="row sp"><span class="mut">قيمة الخدمات</span><span class="price">${sar(s0)}</span></div><div class="row sp"><span class="mut">ضريبة القيمة المضافة 15%</span><span class="price">${sar(vat)}</span></div><div class="row sp" style="border-top:1px solid var(--line);padding-top:8px"><b>الإجمالي</b><b class="price" style="color:var(--pri)">${sar(s0+vat)}</b></div><span class="mut">المبلغ محجوز حتى تؤكد انتهاء العمل · ضمان 30 يومًا</span></div>
+ <button class="btn" data-act="place" ${ok?'':'disabled'}>${ok?'تأكيد الطلب':'اختر الموعد واكتب العنوان'}</button>`}
+
+function vOrder(){const o=st.orders.find(x=>x.id===st.order);if(!o)return vOrders();
+ return hdr(o.title,'رقم الطلب '+o.id,'orders')+`<div class="card"><div class="tl">${ST.map((x,i)=>`<div class="${i<o.status?'d':i===o.status?'c':''}"><b></b><div style="display:block;padding:0"><div style="font-weight:${i===o.status?700:500}">${x}</div>${i===o.status&&i<4?`<span class="mut">${['نبحث عن أقرب فني معتمد','يصل خلال 40 دقيقة تقريبًا','الفني يعمل الآن، وسيرسل صور قبل وبعد','راجع العمل ثم أكّد لتحويل المبلغ'][i]}</span>`:''}</div></div>`).join('')}</div></div>
+ ${o.tech?`<div class="card row"><span style="width:44px;height:44px;border-radius:50%;background:var(--tint);color:var(--pri);display:flex;align-items:center;justify-content:center;font-weight:700">${o.tech[0]}</span><div style="flex:1"><b>${o.tech}</b><br><span class="mut">فني معتمد · مثال تجريبي</span></div><span class="pill ok">★ 4.8</span></div>`:''}
+ <div class="card" style="display:flex;flex-direction:column;gap:4px">${o.items.map(i=>`<div class="row sp"><span>${i.name} × ${i.n}</span><span class="price">${sar(i.p*i.n)}</span></div>`).join('')}<div class="row sp mut"><span>${o.when} · ${esc(o.addr)}</span></div><div class="row sp" style="border-top:1px solid var(--line);padding-top:6px"><b>الإجمالي شامل الضريبة</b><b class="price">${sar(o.total)}</b></div></div>
+ ${o.status===3?'<button class="btn" data-act="confirm">تأكيد انتهاء العمل وتحويل المبلغ</button>':''}
+ ${o.status===4&&!o.rate?`<div class="card" style="text-align:center"><b>قيّم الخدمة</b><div class="stars">${[1,2,3,4,5].map(n=>`<button data-rate="${n}" aria-label="${n} من 5">★</button>`).join('')}</div></div>`:''}
+ ${o.status===4&&o.rate?`<div class="card"><b>شكرًا لتقييمك ${'★'.repeat(o.rate)}</b><br><span class="mut">الضمان ساري لمدة 30 يومًا من اليوم.</span></div>`:''}
+ ${o.status<3?`<button class="btn sec" data-act="sim">محاكاة الخطوة التالية (للتجربة)</button><span class="mut" style="text-align:center">أو بدّل إلى وضع مقدم الخدمة من «حسابي» ونفّذ الطلب بنفسك</span>`:''}`}
+
+function vOrders(){return `<p class="h1">طلباتي</p>`+(st.orders.length?st.orders.map(o=>`<button class="card" data-order="${o.id}" style="text-align:start;display:flex;flex-direction:column;gap:6px"><div class="row sp" style="width:100%"><b>${o.title}</b><span class="pill ${o.status===4?'ok':''}">${ST[o.status]}</span></div><span class="mut">${o.id} · ${o.when} · ${sar(o.total)}</span></button>`).join(''):'<div class="card"><p style="margin:0">لا توجد طلبات بعد.</p><span class="mut">اطلب خدمتك الأولى من الصفحة الرئيسية.</span></div><button class="btn" data-tab="home">تصفح الخدمات</button>')}
+
+function vContracts(){return `<p class="h1">عقود الصيانة الدورية</p><span class="mut">أسعار ${CITIES[st.city].name} السنوية قبل الضريبة</span>`+PLANS.map(p=>{const on=st.subs.includes(p.id);const price=p.price?Math.round(p.price*CITIES[st.city].f/50)*50:0;
+ return `<div class="card" style="${p.top?'border:2px solid var(--pri)':''};display:flex;flex-direction:column;gap:8px"><div class="row sp"><b style="font-size:18px">${p.name}</b>${p.top?'<span class="pill">الأكثر طلبًا</span>':''}</div><span class="mut">${p.for}</span><b style="font-size:22px">${price?sar(price)+' <span class="mut">/ سنويًا</span>':'عرض سعر خاص'}</b><ul style="margin:0;padding-inline-start:18px">${p.items.map(i=>`<li>${i}</li>`).join('')}</ul><button class="btn ${p.top?'':'sec'}" data-sub="${p.id}" ${on?'disabled':''}>${on?'مشترك ✓':p.price?'اشترك الآن':'اطلب عرض سعر'}</button></div>`}).join('')}
+
+function vAccount(){return `<p class="h1">حسابي</p><div class="card row"><span style="width:52px;height:52px;border-radius:50%;background:var(--tint);display:flex;align-items:center;justify-content:center">${ic('user',26,'#0E5E57')}</span><div><b>مستخدم تجريبي</b><br><span class="mut">${CITIES[st.city].name}</span></div></div>
+ <button class="card row" data-act="city" style="text-align:start">${ic('pin',22,'#0E5E57')}<span style="flex:1">تغيير المدينة</span><b>${CITIES[st.city].name}</b></button>
+ <button class="card row" data-act="mode" style="text-align:start;border-color:var(--acc)">${ic('swap',22,'#7A4A0C')}<span style="flex:1"><b>التبديل إلى وضع مقدم الخدمة</b><br><span class="mut">جرّب استقبال الطلبات وتنفيذها كفني</span></span></button>
+ <button class="card row" data-act="reset" style="text-align:start">${ic('list',22,'#4A5B58')}<span style="flex:1">مسح بيانات التجربة</span></button>`}
+
+function vProv(){const mine=st.orders.filter(o=>o.status>0&&o.status<4&&o.tech==='أنت'),neu=st.orders.filter(o=>o.status===0),done=st.orders.filter(o=>o.status===4&&o.tech==='أنت');
+ const earn=done.reduce((a,o)=>a+Math.round(o.sub*0.8),0);
+ return `<div class="row sp"><div><span class="mut">وضع مقدم الخدمة</span><p class="h1">مرحبًا بك</p></div><span class="pill" style="background:#EDE9E0;color:var(--ink)">مستوى فضي</span></div>
+ <div class="card row sp"><div><b>متاح لاستقبال الطلبات</b><br><span class="mut">${CITIES[st.city].name}</span></div><button class="sw" role="switch" aria-checked="${st.avail}" aria-label="متاح لاستقبال الطلبات" data-act="avail"></button></div>
+ <div class="row"><div class="card" style="flex:1"><span class="mut">أرباحك (80% من قيمة الخدمة)</span><br><b style="font-size:18px">${sar(earn)}</b></div><div class="card" style="flex:1"><span class="mut">طلبات منفذة</span><br><b style="font-size:18px">${done.length.toLocaleString('ar-SA')}</b></div></div>
+ <p class="h2">طلبات جديدة</p>${!st.avail?'<p class="mut">أنت غير متاح حاليًا.</p>':neu.length?neu.map(o=>`<div class="card" style="border:2px solid var(--acc);display:flex;flex-direction:column;gap:8px"><div class="row sp"><b>${o.title}</b><span class="pill">جديد</span></div><span class="mut">${esc(o.addr)} · ${o.when}</span><span class="mut">حصتك المتوقعة: <b style="color:var(--ink)">${sar(Math.round(o.sub*0.8))}</b></span><div class="row"><button class="btn" style="flex:2" data-accept="${o.id}">قبول الطلب</button><button class="btn sec" style="flex:1" data-act="skip">اعتذار</button></div></div>`).join(''):'<div class="card"><span class="mut">لا توجد طلبات جديدة. بدّل إلى وضع العميل واطلب خدمة لتظهر هنا.</span></div>'}
+ ${mine.length?'<p class="h2">طلباتي الجارية</p>'+mine.map(o=>`<div class="card" style="display:flex;flex-direction:column;gap:8px"><div class="row sp"><b>${o.title}</b><span class="pill ok">${ST[o.status]}</span></div><span class="mut">${esc(o.addr)}</span>${o.status<3?`<button class="btn" data-adv="${o.id}">${o.status===1?'وصلت: بدء التنفيذ':'إنهاء العمل وإرسال الصور'}</button>`:'<span class="mut">بانتظار تأكيد العميل</span>'}</div>`).join(''):''}
+ <button class="btn sec" data-act="mode">العودة إلى وضع العميل</button>`}
+
+function render(){
+ const keepQ=document.activeElement&&document.activeElement.id==='q';
+ let body;
+ if(st.provider)body=vProv();
+ else body={home:vHome,cat:vCat,quote:vQuote,cart:vCart,order:vOrder,orders:vOrders,contracts:vContracts,account:vAccount}[st.view]();
+ const n=cartItems().reduce((a,b)=>a+b.n,0);
+ const showCart=!st.provider&&n&&['home','cat'].includes(st.view);
+ const tabs=st.provider?[['home','الطلبات','list'],['account','المحفظة','wallet']]:[['home','الرئيسية','home'],['orders','طلباتي','list'],['contracts','العقود','cal'],['account','حسابي','user']];
+ $('#app').innerHTML=`<div class="scr" id="scr" style="${showCart?'padding-bottom:90px':''}">${body}</div>${showCart?`<button class="cartbar" data-go="cart"><span>${n.toLocaleString('ar-SA')} خدمة · ${sar(sub())}</span><span>متابعة الطلب ←</span></button>`:''}<nav class="nav" aria-label="التنقل">${st.provider?`<button class="on" aria-current="page">${ic('list')}الطلبات</button><button data-act="mode">${ic('swap')}وضع العميل</button>`:tabs.map(([k,l,i])=>`<button class="${st.tab===k?'on':''}" data-tab="${k}" ${st.tab===k?'aria-current="page"':''}>${ic(i)}${l}</button>`).join('')}</nav>`;
+ if(keepQ){const q=$('#q');q.focus();q.setSelectionRange(q.value.length,q.value.length)}
+}
+const go=v=>{st.view=v;render();const s=$('#scr');if(s)s.scrollTop=0};
+
+$('#app').addEventListener('input',e=>{const id=e.target.id;if(id==='q'){st.q=e.target.value.trim();render()}else if(id==='addr'){st.addr=e.target.value;if(st.view==='cart'){const b=document.querySelector('[data-act=place]');const ok=st.slot!==null&&st.addr.trim();b.disabled=!ok;b.textContent=ok?'تأكيد الطلب':'اختر الموعد واكتب العنوان'}}else if(id==='note')st.note=e.target.value});
+$('#app').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.tab){st.tab=d.tab;st.q='';go(d.tab)}
+ else if(d.go){if(d.go==='home'&&st.view==='order'){}go(d.go==='home'?(st.tab==='home'?'home':st.tab):d.go)}
+ else if(d.cat){if(d.cat==='contracts'){st.tab='contracts';go('contracts')}else{st.cat=d.cat;go('cat')}}
+ else if(d.inc){st.cart[d.inc]=(st.cart[d.inc]||0)+1;render()}
+ else if(d.dec){st.cart[d.dec]=Math.max(0,(st.cart[d.dec]||0)-1);render()}
+ else if(d.quote){st.svc=d.quote;go('quote')}
+ else if(d.day){st.day=+d.day;if(st.day>0&&st.slot&&st.slot.startsWith('الآن'))st.slot=null;render()}
+ else if(d.slot){st.slot=d.slot;render()}
+ else if(d.pay){st.pay=d.pay;render()}
+ else if(d.order){st.order=d.order;st.tab='orders';go('order')}
+ else if(d.rate){const o=st.orders.find(x=>x.id===st.order);o.rate=+d.rate;save();render();toast('شكرًا، تم حفظ تقييمك')}
+ else if(d.sub){st.subs.push(d.sub);save();render();toast(d.sub==='p3'?'تم إرسال طلب عرض السعر لفريق المبيعات':'تم الاشتراك. ستصلك رسالة بموعد الزيارة الأولى')}
+ else if(d.accept){const o=st.orders.find(x=>x.id===d.accept);o.status=1;o.tech='أنت';save();render();toast('تم قبول الطلب. توجّه إلى العميل')}
+ else if(d.adv){const o=st.orders.find(x=>x.id===d.adv);o.status++;save();render();toast(o.status===2?'بدأ التنفيذ':'تم إرسال الصور وطلب التأكيد من العميل')}
+ else if(d.act){const a=d.act;
+  if(a==='city'){st.city=st.city==='madinah'?'jeddah':'madinah';save();render();toast('المدينة الآن: '+CITIES[st.city].name)}
+  else if(a==='place'){const it=cartItems(),s0=sub(),days=['اليوم','غدًا','بعد غد'];const id='SH-'+(1000+st.orders.length+1);
+   st.orders.unshift({id,title:it.length>1?it[0].s.name+' و'+(it.length-1).toLocaleString('ar-SA')+' أخرى':it[0].s.name,items:it.map(({s,n})=>({name:s.name,n,p:pr(s)})),sub:s0,total:s0+Math.round(s0*0.15),when:days[st.day]+' · '+st.slot,addr:st.addr.trim(),status:0,tech:null,city:st.city});
+   st.cart={};st.slot=null;st.note='';save();st.order=id;st.tab='orders';go('order');toast('تم إرسال طلبك '+id)}
+  else if(a==='sendquote'){if(!st.addr.trim()){toast('اكتب العنوان أولًا');return}const s=S.find(x=>x.id===st.svc);const id='SH-'+(1000+st.orders.length+1);
+   st.orders.unshift({id,title:'عرض سعر: '+s.name,items:[{name:s.name,n:1,p:pr(s)}],sub:pr(s),total:pr(s)+Math.round(pr(s)*0.15),when:'بانتظار العروض',addr:st.addr.trim(),status:0,tech:null,city:st.city});save();st.order=id;st.tab='orders';go('order');toast('تم إرسال طلب عرض السعر')}
+  else if(a==='sim'){const o=st.orders.find(x=>x.id===st.order);if(o.status===0)o.tech=TECHS[Math.floor(Math.random()*TECHS.length)];o.status++;save();render()}
+  else if(a==='confirm'){const o=st.orders.find(x=>x.id===st.order);o.status=4;save();render();toast('تم تحويل المبلغ للفني. شكرًا لك')}
+  else if(a==='mode'){st.provider=!st.provider;if(!st.provider){st.tab='home';st.view='home'}render();toast(st.provider?'أنت الآن في وضع مقدم الخدمة':'عدت إلى وضع العميل')}
+  else if(a==='avail'){st.avail=!st.avail;render()}
+  else if(a==='skip'){toast('تم الاعتذار، سيُعرض الطلب على فني آخر')}
+  else if(a==='reset'){st.orders=[];st.subs=[];st.cart={};save();render();toast('تم مسح بيانات التجربة')}
+ }
+});
+render();
+}
+</script>
+</body>
+</html>
