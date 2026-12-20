@@ -1,17 +1,18 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>رَوشَن — تسجيل الدخول</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" href="pub/logo.png"><title>رَوشَن — تسجيل الدخول</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
-<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:'Readex Pro',system-ui,sans-serif;background:radial-gradient(circle at 70% 20%,#1d4650,#0b1f24 70%);color:#eef2f0}
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:'Readex Pro',system-ui,sans-serif;background:linear-gradient(90deg,rgba(11,31,36,.55),rgba(11,31,36,.92) 60%),url(pub/bg.jpg) center/cover no-repeat,#0b1f24;color:#eef2f0}
 .box{width:min(92vw,400px);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:30px 28px;backdrop-filter:blur(6px)}
 h1{margin:0;font-size:38px}p{color:#a9c1bd;margin:6px 0 22px;font-size:14px}label{display:block;font-size:13px;color:#cfe0dc;margin:12px 0 6px}
 input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.25);color:#fff;font:inherit;font-size:16px}
 button{width:100%;margin-top:20px;padding:12px;border:0;border-radius:12px;background:#e2643a;color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer}button:disabled{opacity:.6}
 #m{min-height:20px;margin:12px 0 0;font-size:13px;color:#ffb39a}small{display:block;margin-top:18px;color:#7f9a96;font-size:12px;line-height:1.7}</style></head>
-<body><form class="box" id="f" autocomplete="on"><h1>رَوشَن</h1><p>منصة متابعة ترميم جدة التاريخية · مجموعة جمجوم · باكيج 25</p>
+<body><form class="box" id="f" autocomplete="on"><img src="pub/logo.png" alt="" style="height:72px;display:block;margin:0 0 10px"><h1>رَوشَن</h1><p>منصة متابعة ترميم جدة التاريخية · مجموعة جمجوم · باكيج 25</p>
 <label for="u">اسم المستخدم</label><input id="u" autocomplete="username" required dir="ltr">
 <label for="p">كلمة المرور</label><input id="p" type="password" autocomplete="current-password" required dir="ltr">
 <button id="b">دخول</button><div id="m" role="status"></div><small>المحتوى مشفّر، ولا يُفتح إلا بكلمة مرور صحيحة.</small></form>
 <script>
-const USERS={"sabbagh": {"s": "XbcwIuvrxCIL0IhurfoQ6w==", "i": "2SESlY7z1klwQSdI", "c": "uwJwMJeHS8DMvC5+0ffkwmMeiPn2w+AuBntEy11LHqsw8GB1ePhgBSgSryJkE451", "r": "cons"}, "moc": {"s": "H2Y/GDOOaX49ymd/531Esw==", "i": "o1qVto/YB3KNN2oz", "c": "e8rhVu3B6LV88zjMb0Qoe/ISA0tDo0ga5T6I+SZNxBu0d7AyZDvau+SvxaXdCONb", "r": "owner"}};const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));const m=document.getElementById('m');
+if(top!==self){document.body.textContent='';throw 0}
+const USERS={"sabbagh": {"s": "fyt+b0eTe73djNnF1H7YnQ==", "i": "V97P0HjNITrEm7WB", "c": "2hjymBT3mQ2pY/tkoSiNfmYc+UCWgTivqlXphQDi+kEQfTk5VFVYBZbPtRjxi3fh", "r": "cons"}, "moc": {"s": "GcCFzDfhBzZ/lLIaIGIHBg==", "i": "JmH/K2Wdc0wBbFI6", "c": "JBdrOex0bwreIK+3BKCSRqjZilKPXB9ks+T22i61zhuPDOv0cLi+Pfgypj7W0z4J", "r": "owner"}};const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));const m=document.getElementById('m');
 if(!('serviceWorker' in navigator)||!crypto.subtle){m.textContent='المتصفح لا يدعم المنصة. استخدم Chrome أو Edge أو Safari حديث.'}
 document.getElementById('f').addEventListener('submit',async ev=>{ev.preventDefault();const btn=document.getElementById('b');const u=document.getElementById('u').value.trim().toLowerCase(),p=document.getElementById('p').value;
   const U=USERS[u];btn.disabled=true;m.textContent='جارِ التحقق…';
