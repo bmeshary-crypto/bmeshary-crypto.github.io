@@ -1,18 +1,20 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" href="pub/logo.png"><title>رَوشَن — تسجيل الدخول</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
 <style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:'Readex Pro',system-ui,sans-serif;background:linear-gradient(90deg,rgba(11,31,36,.55),rgba(11,31,36,.92) 60%),url(pub/bg.jpg) center/cover no-repeat,#0b1f24;color:#eef2f0}
-.box{width:min(92vw,400px);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:30px 28px;backdrop-filter:blur(6px)}
+.box{width:min(94vw,460px);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:30px 28px;backdrop-filter:blur(6px)}
 h1{margin:0;font-size:38px}p{color:#a9c1bd;margin:6px 0 22px;font-size:14px}label{display:block;font-size:13px;color:#cfe0dc;margin:12px 0 6px}
 input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.25);color:#fff;font:inherit;font-size:16px}
 button{width:100%;margin-top:20px;padding:12px;border:0;border-radius:12px;background:#e2643a;color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer}button:disabled{opacity:.6}
+.lg{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0 0 22px}.lg span{flex:1;height:112px;background:#fff;border-radius:16px;display:grid;place-items:center;padding:10px;box-shadow:0 6px 20px rgba(0,0,0,.25)}.lg img{max-width:100%;max-height:92px;object-fit:contain}
+.ttl{display:flex;align-items:center;gap:12px}.ttl img{height:52px}.by{margin-top:14px;text-align:center;font-size:9px;color:rgba(255,255,255,.22);letter-spacing:.2px}
 #m{min-height:20px;margin:12px 0 0;font-size:13px;color:#ffb39a}small{display:block;margin-top:18px;color:#7f9a96;font-size:12px;line-height:1.7}</style></head>
-<body><form class="box" id="f" autocomplete="on"><img src="pub/logo.png" alt="" style="height:72px;display:block;margin:0 0 10px"><h1>رَوشَن</h1><p>منصة متابعة ترميم جدة التاريخية · مجموعة جمجوم · باكيج 25</p>
+<body><form class="box" id="f" autocomplete="on"><div class="lg"><span><img src="pub/moc.png" alt="وزارة الثقافة"></span><span><img src="pub/sab.png" alt="شركة أ.د. جعفر صباغ للاستشارات الهندسية"></span></div><div class="ttl"><img src="pub/logo.png" alt=""><h1>رَوشَن</h1></div><p>منصة متابعة ترميم جدة التاريخية · مجموعة جمجوم · باكيج 25</p>
 <label for="u">اسم المستخدم</label><input id="u" autocomplete="username" required dir="ltr">
 <label for="p">كلمة المرور</label><input id="p" type="password" autocomplete="current-password" required dir="ltr">
-<button id="b">دخول</button><div id="m" role="status"></div><small>المحتوى مشفّر، ولا يُفتح إلا بكلمة مرور صحيحة.</small></form>
+<button id="b">دخول</button><div id="m" role="status"></div><small>المحتوى مشفّر، ولا يُفتح إلا بكلمة مرور صحيحة.</small><div class="by">إعداد م. مصطفى السيد (جعفر صباغ)</div></form>
 <script>
 if(top!==self){document.body.textContent='';throw 0}
-const USERS={"sabbagh": {"s": "chkbdwCcuD7P7rVNtGHflw==", "i": "u1UOVE91g1T1If78", "c": "T1QSZ1F2/crbxWxivTGu/E2YDknyLmwG2GCuf0OiATUyMuNbOrY14qLFwuiOSjok", "r": "cons"}, "moc": {"s": "gY3DSo02j1WyUa2iX8BhXg==", "i": "Tgja576t67bvZV0Q", "c": "ipsy9PNbXZoUIl1O25X0d2srVRU/bVy9VU0tBfAX+611pc/lpOqRuC4lhVOq4UOT", "r": "owner"}};const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));const m=document.getElementById('m');if(/expired=1/.test(location.search))m.textContent='انتهت الجلسة أو تم تحديث المنصة، سجّل الدخول من جديد.';
+const USERS={"sabbagh": {"s": "rcjuenuek1yq9T9OK49+kg==", "i": "l1ngSwrE9t9DeSAZ", "c": "09h5XpBUeG+QEnI9pmh0+SYQqJDjEgdIGwGJPG1xQ8rnQwlmdA3KKluXHUw1erx+WtmqEpdzJ4nXp0wKO5o6Wa6HR/65vq4y907/GqP/EGI=", "r": "cons"}, "moc": {"s": "OwaA7IuHEJXNK9O/5K1EuQ==", "i": "KEJaV/3NYIJqFn6Y", "c": "ZBt3L+ZwoOgQWz03VoxDhJtmYHMyDwnopPjVUJ5s1rwqifev20P0jE0DAM87SW/B+AGpLfhcdWwDapJP7t5aZ0GPHvOQcm4qSuCqYUtsa1c=", "r": "owner"}, "admin": {"s": "4HHzZMq/++GwnjREaosFIw==", "i": "6TsrSSyaSTrAKlzC", "c": "IeJ6uzAWS2qrFih4XdzSAknofQCYriAoWi+/KXqP6MP/nkNU/YNzv5lVODXJpm/6Us8idHJJDjrvR/1lwNw/DdXSJ4OpR4mFONmlbvUzAxY=", "r": "admin"}};const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));const m=document.getElementById('m');if(/expired=1/.test(location.search))m.textContent='انتهت الجلسة أو تم تحديث المنصة، سجّل الدخول من جديد.';
 if(!('serviceWorker' in navigator)||!crypto.subtle){m.textContent='المتصفح لا يدعم المنصة. استخدم Chrome أو Edge أو Safari حديث.'}
 document.getElementById('f').addEventListener('submit',async ev=>{ev.preventDefault();const btn=document.getElementById('b');const u=document.getElementById('u').value.trim().toLowerCase(),p=document.getElementById('p').value;
   const U=USERS[u];btn.disabled=true;m.textContent='جارِ التحقق…';
@@ -20,7 +22,7 @@ document.getElementById('f').addEventListener('submit',async ev=>{ev.preventDefa
     const kd=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(U.s),iterations:310000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
     const raw=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(U.i)},kd,b64(U.c)));
     const reg=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});try{await reg.update()}catch(e){}await navigator.serviceWorker.ready;const sw=reg.active||navigator.serviceWorker.controller;
-    await new Promise((res,rej)=>{const ch=new MessageChannel();ch.port1.onmessage=()=>res();sw.postMessage({k:btoa(String.fromCharCode(...raw))},[ch.port2]);setTimeout(()=>rej(),8000)});
+    await new Promise((res,rej)=>{const ch=new MessageChannel();ch.port1.onmessage=()=>res();sw.postMessage({k:btoa(String.fromCharCode(...raw)),r:U.r},[ch.port2]);setTimeout(()=>rej(),8000)});
     sessionStorage.setItem('roshanRole',U.r);location.href='app.html'}
   catch(e){m.textContent='اسم المستخدم أو كلمة المرور غير صحيحة.';btn.disabled=false}});
 </script></body></html>
