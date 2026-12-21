@@ -12,7 +12,7 @@ button{width:100%;margin-top:20px;padding:12px;border:0;border-radius:12px;backg
 <button id="b">دخول</button><div id="m" role="status"></div><small>المحتوى مشفّر، ولا يُفتح إلا بكلمة مرور صحيحة.</small></form>
 <script>
 if(top!==self){document.body.textContent='';throw 0}
-const USERS={"sabbagh": {"s": "fyt+b0eTe73djNnF1H7YnQ==", "i": "V97P0HjNITrEm7WB", "c": "2hjymBT3mQ2pY/tkoSiNfmYc+UCWgTivqlXphQDi+kEQfTk5VFVYBZbPtRjxi3fh", "r": "cons"}, "moc": {"s": "GcCFzDfhBzZ/lLIaIGIHBg==", "i": "JmH/K2Wdc0wBbFI6", "c": "JBdrOex0bwreIK+3BKCSRqjZilKPXB9ks+T22i61zhuPDOv0cLi+Pfgypj7W0z4J", "r": "owner"}};const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));const m=document.getElementById('m');
+const USERS={"sabbagh": {"s": "Hkd5QpJj4P7577wf5gdY1Q==", "i": "9e1oqkfZsX8vGASg", "c": "xuX+OUgfosP8ShLbBS3s3VIgIBnN7k4Md6HxLqeGMql1hvnMXsWQs79rQi2ZdVNQ", "r": "cons"}, "moc": {"s": "NQHskUyqjxmZGfmpko1LxA==", "i": "LeaLq37gtN46Bjwn", "c": "av/B+k7+jsWzUBhbFTiPVWvNddjbxy5QcV1HhKbfPfnsNnpHuPp/3bI3VkGanZUC", "r": "owner"}};const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));const m=document.getElementById('m');
 if(!('serviceWorker' in navigator)||!crypto.subtle){m.textContent='المتصفح لا يدعم المنصة. استخدم Chrome أو Edge أو Safari حديث.'}
 document.getElementById('f').addEventListener('submit',async ev=>{ev.preventDefault();const btn=document.getElementById('b');const u=document.getElementById('u').value.trim().toLowerCase(),p=document.getElementById('p').value;
   const U=USERS[u];btn.disabled=true;m.textContent='جارِ التحقق…';
