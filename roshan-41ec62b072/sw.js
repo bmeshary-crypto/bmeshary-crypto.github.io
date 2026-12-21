@@ -11,4 +11,4 @@ self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(u.origin!==l
   e.respondWith((async()=>{const k=await getK();if(!k)return rel==='app.html'?Response.redirect(b,302):new Response('',{status:401});
     const r=await fetch(b+'enc/'+MAP[rel]+'.bin',{cache:'force-cache'});if(!r.ok)return new Response('',{status:404});const buf=await r.arrayBuffer();
     try{const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(buf,0,12)},k,new Uint8Array(buf,12));const ext=rel.split('.').pop();return new Response(pt,{headers:{'Content-Type':TYPES[ext]||'application/octet-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"frame-ancestors 'none'; object-src 'none'; base-uri 'self'"}})}
-    catch(err){return new Response('',{status:403})}})())});
+    catch(err){K=null;try{await caches.delete('roshan-k')}catch(e){}return rel==='app.html'?Response.redirect(b+'?expired=1',302):new Response('',{status:401})}})())});
