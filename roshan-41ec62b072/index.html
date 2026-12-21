@@ -12,7 +12,7 @@ button{width:100%;margin-top:20px;padding:12px;border:0;border-radius:12px;backg
 <button id="b">دخول</button><div id="m" role="status"></div><small>المحتوى مشفّر، ولا يُفتح إلا بكلمة مرور صحيحة.</small></form>
 <script>
 if(top!==self){document.body.textContent='';throw 0}
-const USERS={"sabbagh": {"s": "oiiUsvBq0fdrp2uVTr3cJw==", "i": "JnARAgh+4Fky2l7+", "c": "HcQ7128UZiV5FTNPrENy8Tl8Fv78k8F9owmR48vM1yLrSiXoMdNsO1bYNdG/ZdHA", "r": "cons"}, "moc": {"s": "pRFEse+8b16k+Hv7Pvu49Q==", "i": "cw1iTmwWCSHH3jKt", "c": "7q7JXbOX2JvtYzaO8Yi2CYwP+Rbh56h0uXHxnzWyHLcFc0kKjulXiQGX1CwMm6u0", "r": "owner"}};const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));const m=document.getElementById('m');if(/expired=1/.test(location.search))m.textContent='انتهت الجلسة أو تم تحديث المنصة، سجّل الدخول من جديد.';
+const USERS={"sabbagh": {"s": "iOzCq2jFuNG+QGbQ32dsOg==", "i": "QW7qMgPrpMc+I3Du", "c": "93Db0eyCb18MZ3GAOulEhCdOCNv64wAcfMeAP2lRDI3eur+alN7U/Mm3S2K78UcN", "r": "cons"}, "moc": {"s": "Rrw1LFFTqtBIrs95V9GOQg==", "i": "iAQcA6ev56eXdYqu", "c": "gp34Neamb4pwct7jLqjXM4UC6ghuBTDQMc2Pye4HXPr122kyxuPUZibkptEtYQbB", "r": "owner"}};const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));const m=document.getElementById('m');if(/expired=1/.test(location.search))m.textContent='انتهت الجلسة أو تم تحديث المنصة، سجّل الدخول من جديد.';
 if(!('serviceWorker' in navigator)||!crypto.subtle){m.textContent='المتصفح لا يدعم المنصة. استخدم Chrome أو Edge أو Safari حديث.'}
 document.getElementById('f').addEventListener('submit',async ev=>{ev.preventDefault();const btn=document.getElementById('b');const u=document.getElementById('u').value.trim().toLowerCase(),p=document.getElementById('p').value;
   const U=USERS[u];btn.disabled=true;m.textContent='جارِ التحقق…';
