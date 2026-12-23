@@ -7,15 +7,21 @@ input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,
 button{width:100%;margin-top:20px;padding:12px;border:0;border-radius:12px;background:#e2643a;color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer}button:disabled{opacity:.6}
 .lg{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0 0 22px}.lg span{flex:1;height:112px;background:#fff;border-radius:16px;display:grid;place-items:center;padding:10px;box-shadow:0 6px 20px rgba(0,0,0,.25)}.lg img{max-width:100%;max-height:92px;object-fit:contain}
 .ttl{display:flex;align-items:center;gap:12px}.ttl img{height:52px}.by{margin-top:14px;text-align:center;font-size:9px;color:rgba(255,255,255,.22);letter-spacing:.2px}
+label.rm{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12.5px;color:#cfe0dc;cursor:pointer}label.rm input{width:auto;margin:0;accent-color:#e2643a}
 #m{min-height:20px;margin:12px 0 0;font-size:13px;color:#ffb39a}small{display:block;margin-top:18px;color:#7f9a96;font-size:12px;line-height:1.7}</style></head>
 <body><form class="box" id="f" autocomplete="on"><div class="lg"><span><img src="pub/moc.png" alt="وزارة الثقافة"></span><span><img src="pub/sab.png" alt="شركة أ.د. جعفر صباغ للاستشارات الهندسية"></span></div><div class="ttl"><img src="pub/logo.png" alt=""><h1>رَوشَن</h1></div><p>منصة متابعة ترميم جدة التاريخية · مجموعة جمجوم · باكيج 25</p>
 <label for="u">اسم المستخدم</label><input id="u" autocomplete="username" required dir="ltr">
 <label for="p">كلمة المرور</label><input id="p" type="password" autocomplete="current-password" required dir="ltr">
-<button id="b">دخول</button><div id="m" role="status"></div><small>المحتوى مشفّر، ولا يُفتح إلا بكلمة مرور صحيحة.</small><div class="by">إعداد م. مصطفى السيد (جعفر صباغ)</div></form>
+<label class="rm"><input type="checkbox" id="rm" checked> حفظ كلمة المرور على هذا الجهاز (في مدير كلمات المرور بالمتصفح)</label><button id="b">دخول</button><div id="m" role="status"></div><small>المحتوى مشفّر، ولا يُفتح إلا بكلمة مرور صحيحة.</small><div class="by">إعداد م. مصطفى السيد (جعفر صباغ)</div></form>
 <script>
 if(top!==self){document.body.textContent='';throw 0}
-const USERS={"sabbagh": {"s": "B7T0rRAfdayNNcO0h7AGUg==", "i": "ad9wD8Zt55d/5QGp", "c": "gfwDPii2Kkj7Z55jjek9e/cIwiAL0atUBjh6Xj15DdGw7kiNkybQTcB2/mdY+cx94pdj/UBpoaPxpuoJ3osWfLKyCaMGdb1CgLn5mHDdtPY=", "r": "cons"}, "moc": {"s": "dxWtbHVWMFjBFDd1T4Y4jQ==", "i": "JhbMk9FmDd4LGDWz", "c": "3EpvjevGYUa7mHbQyhbv3nO8Gn9QhClpdP/lxozIJppIKdtNA2eWtx/+q5nOtkJxcSrtxVPC/JN9VloRiNhOkK/LaxATD2bEbs40MolViFk=", "r": "owner"}, "admin": {"s": "fdd0V56wlC0fndrXcy0R7w==", "i": "vV3gakOyDEQNW7/f", "c": "0UmMZH62wmpdrqbx+Elqa0Gizy8Rj4varBXDVn7tQY6D051H9uthsaszELdCK9FReMpL5oIV6CQStkEfRlGcHLr3wCGHoOJ+OmSSJ8FEw38=", "r": "admin"}};const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));const m=document.getElementById('m');if(/expired=1/.test(location.search))m.textContent='انتهت الجلسة أو تم تحديث المنصة، سجّل الدخول من جديد.';
+const USERS={"sabbagh": {"s": "NDIQNXf4ipjHZyO63a2S3Q==", "i": "FnzToxPOYD4CQo1N", "c": "uwyo0aKPqi5nR2KzdsUe/cC3Ot+9lygwcc/MmbgcIQw0e/vJw76QKrZpvd6py4n623F7Tv3KjFrGqHOYaJZ6MBZM3tnIkaepDlMi4VxGqKo=", "r": "cons"}, "moc": {"s": "06pUBUgsorovSBEilAvVeQ==", "i": "llIsCU7/XeNc8kKQ", "c": "xAweN1WXyawyVFXE/7eoroYZ5JKCg5vLFj7UvZ7SBTAKHyZ4VZw87UK8a3GKXmAhIJ7W1NPjzxCGqB9dS+ywmevL5isPK6ZFNDoTCEnUUCk=", "r": "owner"}, "admin": {"s": "L5XmTGOZXPl2d930ULtNQw==", "i": "kwt50ZQ0bwNxIcFI", "c": "iEPl2zD7AbECDtBtuK8BsHwlUMxnXIMqcQGfwnY028duWSzW8K1zfDLaM5EFNc71SS2e9jUNKrQzpm+0xZ4oroNnWJf//+zCWwcFBz65fNU=", "r": "admin"}};const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));const m=document.getElementById('m');if(/expired=1/.test(location.search))m.textContent='انتهت الجلسة أو تم تحديث المنصة، سجّل الدخول من جديد.';
 if(!('serviceWorker' in navigator)||!crypto.subtle){m.textContent='المتصفح لا يدعم المنصة. استخدم Chrome أو Edge أو Safari حديث.'}
+const go=()=>location.replace('app.html');
+(async()=>{try{if(/expired=1/.test(location.search)||!navigator.serviceWorker)return;const reg=await navigator.serviceWorker.getRegistration();const sw=reg&&(reg.active||navigator.serviceWorker.controller);if(!sw)return;
+  const ok=await new Promise(res=>{const ch=new MessageChannel();ch.port1.onmessage=e=>res(!!(e.data&&e.data.ok));sw.postMessage({ping:1},[ch.port2]);setTimeout(()=>res(false),2500)});
+  if(ok){m.textContent='الجلسة ما زالت مفتوحة، جارِ الدخول…';go()}}catch(e){}})();
+(async()=>{try{if(!window.PasswordCredential||!navigator.credentials)return;const c=await navigator.credentials.get({password:true,mediation:'optional'});if(c&&c.password){document.getElementById('u').value=c.id;document.getElementById('p').value=c.password}}catch(e){}})();
 document.getElementById('f').addEventListener('submit',async ev=>{ev.preventDefault();const btn=document.getElementById('b');const u=document.getElementById('u').value.trim().toLowerCase(),p=document.getElementById('p').value;
   const U=USERS[u];btn.disabled=true;m.textContent='جارِ التحقق…';
   try{if(!U)throw 0;const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);
@@ -23,6 +29,6 @@ document.getElementById('f').addEventListener('submit',async ev=>{ev.preventDefa
     const raw=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(U.i)},kd,b64(U.c)));
     const reg=await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});try{await reg.update()}catch(e){}await navigator.serviceWorker.ready;const sw=reg.active||navigator.serviceWorker.controller;
     await new Promise((res,rej)=>{const ch=new MessageChannel();ch.port1.onmessage=()=>res();sw.postMessage({k:btoa(String.fromCharCode(...raw)),r:U.r},[ch.port2]);setTimeout(()=>rej(),8000)});
-    sessionStorage.setItem('roshanRole',U.r);location.href='app.html'}
+    sessionStorage.setItem('roshanRole',U.r);if(document.getElementById('rm').checked&&window.PasswordCredential){try{await navigator.credentials.store(new PasswordCredential({id:u,password:p,name:u}))}catch(e){}}location.href='app.html'}
   catch(e){m.textContent='اسم المستخدم أو كلمة المرور غير صحيحة.';btn.disabled=false}});
 </script></body></html>
